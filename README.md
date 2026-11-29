@@ -1,24 +1,20 @@
-# README
+# Store
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+## PostgreSQL
 
-Things you may want to cover:
+Start a local PostgreSQL server and ensure your PostgreSQL user can create databases.
+By default, the app uses the current system user and the local PostgreSQL socket.
+Set `PGHOST`, `PGPORT`, `PGUSER`, and `PGPASSWORD` if your server requires different connection details.
 
-* Ruby version
+```sh
+bundle install
+bin/rails db:prepare
+bin/rails test
+bin/rails server
+```
 
-* System dependencies
+Development and test use separate databases named `store_development` and `store_test`.
+Production also uses separate databases for the application, cache, queue, and Action Cable.
+Configure PostgreSQL connection credentials securely in the production environment before deploying.
 
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+Existing SQLite databases remain in `storage/` and are not automatically imported into PostgreSQL.
